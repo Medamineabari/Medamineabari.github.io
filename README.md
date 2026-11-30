@@ -8,7 +8,7 @@
 
 ## 🧠 About Me
 
-- 🎓 2nd year student in **Big Data & Data Analysis** (L2 BDAD) at ISAMM Manouba
+- 🎓 3rd year student in **Big Data & Data Analysis** (L3 BDAD) at ISAMM Manouba
 - 📊 Passionate about **Data Analysis**, **Machine Learning** and **Big Data** technologies
 - 🔍 Working on real-world datasets to extract meaningful insights
 - 📍 Based in **Tunis, Tunisia**
