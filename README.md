@@ -2,7 +2,7 @@
 
 ### Data Analyst · Big Data Student @ ISAMM Manouba, Tunisia
 
-🌐 **Portfolio** → [medamineabari.github.io](https://medamineabari.github.io)
+🌐 **Portfolio** → [medamineabari.github.io]([https://medamineabari.github.io])
 
 ---
 
