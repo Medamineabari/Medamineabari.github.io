@@ -321,6 +321,13 @@ const PROJECTS = [
     github: 'https://github.com/Medamineabari/SecureFlow',
     fr: { t: 'SecureFlow', s: 'Gestion RH sécurisée', d: ['Application web de gestion RH avec contrôle d\'accès par rôles (ADMIN, RH, USER).', 'Messagerie chiffrée de bout en bout (RSA-OAEP + AES-256-GCM).', 'Données confidentielles des employés chiffrées côté serveur (AES-256-GCM).', 'Authentification JWT, journaux d\'audit et tableau de bord de sécurité.'] },
     en: { t: 'SecureFlow', s: 'Secure HR management', d: ['HR web application with role-based access control (ADMIN, HR, USER).', 'End-to-end encrypted messaging (RSA-OAEP + AES-256-GCM).', 'Confidential employee data encrypted server-side (AES-256-GCM).', 'JWT authentication, audit logs and security dashboard.'] }
+  },
+  {
+    stack: ['Java', 'Spring Boot', 'Spring Data JPA', 'React', 'H2', 'Maven', 'REST API'],
+    img: 'assets/travel-agency.jpg',
+    github: 'https://github.com/Medamineabari/travel-agency-management',
+    fr: { t: 'Travel Agency Management System', s: 'Projet universitaire en binôme', desc: 'Application web full-stack de gestion des agences, clients, destinations, voyages et réservations, avec une interface React et une API REST Spring Boot.', d: ['Projet universitaire réalisé en collaboration avec Tammem Ben Youssef.', 'Création, consultation, modification et suppression des cinq ressources.', 'Contrôle de la capacité des voyages et de la cohérence des dates.', 'API REST documentée par une collection Postman, tests automatisés et base H2.'] },
+    en: { t: 'Travel Agency Management System', s: 'University project in a team of two', desc: 'A full-stack web application designed to manage travel agencies, clients, destinations, trips and reservations through a React interface and a Spring Boot REST API.', d: ['University project developed in collaboration with Tammem Ben Youssef.', 'Create, read, update and delete operations for the five resources.', 'Trip capacity control and date consistency checks.', 'REST API with a Postman collection, automated tests and an H2 database.'] }
   }
 ];
 
@@ -353,7 +360,7 @@ function render() {
 
   $('#proj-grid').innerHTML = PROJECTS.map((p, i) => {
     const c = p[lang];
-    return `<button class="card tilt proj" data-i="${i}"><span class="n">Projet ${String(i + 1).padStart(2, '0')}</span>${p.img ? `<img class="proj-img" src="${esc(p.img)}" alt="${esc(c.t)}" width="960" height="540" loading="lazy">` : ''}<h3>${esc(c.t)}</h3><p>${esc(c.s)}</p><div class="tags">${p.stack.map(s => `<span class="tag">${esc(s)}</span>`).join('')}</div><span class="more">${esc(t.details)}</span></button>`;
+    return `<button class="card tilt proj" data-i="${i}"><span class="n">Projet ${String(i + 1).padStart(2, '0')}</span>${p.img ? `<img class="proj-img" src="${esc(p.img)}" alt="${esc(c.t)}" width="960" height="540" loading="lazy">` : ''}<h3>${esc(c.t)}</h3><p>${esc(c.desc || c.s)}</p><div class="tags">${p.stack.map(s => `<span class="tag">${esc(s)}</span>`).join('')}</div><span class="more">${esc(t.details)}</span></button>`;
   }).join('');
   $$('.proj .n').forEach(n => n.textContent = (lang === 'fr' ? 'Projet ' : 'Project ') + n.textContent.slice(-2));
   document.title = 'Med Amine Abari — Big Data & Data Analytics Student';
