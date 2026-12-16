@@ -86,8 +86,10 @@ h1{font-size:clamp(2.4rem,6.5vw,4.6rem);line-height:1.05;letter-spacing:-.035em;
 .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.8rem}
 .tag{padding:.2rem .65rem;border-radius:999px;font-size:.78rem;border:1px solid var(--line);background:rgba(37,99,235,.1);color:var(--accent)}
 .ico{font-size:1.6rem;display:block;margin-bottom:.4rem;transform:translateZ(30px)}
-.proj{cursor:pointer;text-align:left;width:100%;display:block}
+.proj{cursor:pointer;text-align:left;width:100%;display:flex;flex-direction:column}
 .proj .more{display:inline-block;margin-top:.9rem;color:var(--accent);font-size:.88rem;font-weight:600}
+.proj-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;border-radius:10px;border:1px solid var(--line);margin-bottom:.9rem}
+dialog .proj-img{margin-top:.8rem}
 .proj .n{color:var(--accent);font-size:.8rem;font-weight:600}
 .timeline{list-style:none;border-left:2px solid var(--line);margin-left:.6rem;padding-left:1.6rem}
 .timeline li{position:relative}
@@ -312,6 +314,13 @@ const PROJECTS = [
     stack: ['R', 'ggplot2', 'FactoMineR', 'corrplot'],
     fr: { t: 'Analyse statistique — Fitness', s: 'R', d: ['Régression multiple (R² et analyse des résidus).', 'Analyse en composantes principales (ACP).', 'Matrices de corrélation.', 'Visualisations multivariées avec ggplot2.'] },
     en: { t: 'Statistical analysis — Fitness', s: 'R', d: ['Multiple regression (R² and residual analysis).', 'Principal Component Analysis (PCA).', 'Correlation matrices.', 'Multivariate visualizations with ggplot2.'] }
+  },
+  {
+    stack: ['React', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'Web Crypto API', 'JWT'],
+    img: 'assets/secureflow.jpg',
+    github: 'https://github.com/Medamineabari/SecureFlow',
+    fr: { t: 'SecureFlow', s: 'Gestion RH sécurisée', d: ['Application web de gestion RH avec contrôle d\'accès par rôles (ADMIN, RH, USER).', 'Messagerie chiffrée de bout en bout (RSA-OAEP + AES-256-GCM).', 'Données confidentielles des employés chiffrées côté serveur (AES-256-GCM).', 'Authentification JWT, journaux d\'audit et tableau de bord de sécurité.'] },
+    en: { t: 'SecureFlow', s: 'Secure HR management', d: ['HR web application with role-based access control (ADMIN, HR, USER).', 'End-to-end encrypted messaging (RSA-OAEP + AES-256-GCM).', 'Confidential employee data encrypted server-side (AES-256-GCM).', 'JWT authentication, audit logs and security dashboard.'] }
   }
 ];
 
@@ -344,7 +353,7 @@ function render() {
 
   $('#proj-grid').innerHTML = PROJECTS.map((p, i) => {
     const c = p[lang];
-    return `<button class="card tilt proj" data-i="${i}"><span class="n">Projet ${String(i + 1).padStart(2, '0')}</span><h3>${esc(c.t)}</h3><p>${esc(c.s)}</p><div class="tags">${p.stack.map(s => `<span class="tag">${esc(s)}</span>`).join('')}</div><span class="more">${esc(t.details)}</span></button>`;
+    return `<button class="card tilt proj" data-i="${i}"><span class="n">Projet ${String(i + 1).padStart(2, '0')}</span>${p.img ? `<img class="proj-img" src="${esc(p.img)}" alt="${esc(c.t)}" width="960" height="540" loading="lazy">` : ''}<h3>${esc(c.t)}</h3><p>${esc(c.s)}</p><div class="tags">${p.stack.map(s => `<span class="tag">${esc(s)}</span>`).join('')}</div><span class="more">${esc(t.details)}</span></button>`;
   }).join('');
   $$('.proj .n').forEach(n => n.textContent = (lang === 'fr' ? 'Projet ' : 'Project ') + n.textContent.slice(-2));
   document.title = 'Med Amine Abari — Big Data & Data Analytics Student';
@@ -387,7 +396,7 @@ const dlg = $('#dlg');
 function openProject(i) {
   const p = PROJECTS[i], c = p[lang], t = I18N[lang];
   dlg.dataset.i = i;
-  $('#dlg-body').innerHTML = `<h3>${esc(c.t)} — ${esc(c.s)}</h3><ul>${c.d.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+  $('#dlg-body').innerHTML = `<h3>${esc(c.t)} — ${esc(c.s)}</h3>${p.img ? `<img class="proj-img" src="${esc(p.img)}" alt="${esc(c.t)}" width="960" height="540">` : ''}<ul>${c.d.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     <p class="note">${esc(t.tech)}</p><div class="tags">${p.stack.map(s => `<span class="tag">${esc(s)}</span>`).join('')}</div>
     ${p.github ? `<p class="cta"><a class="btn primary" href="${esc(p.github)}" target="_blank" rel="noopener">GitHub</a></p>` : `<p class="note">${esc(t.nolink)}</p>`}`;
   if (!dlg.open) dlg.showModal();
